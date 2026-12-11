@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Trust &amp; Safety Console — The Naughty Flamingo</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: { 950: '#070609', 900: '#0b090e', 850: '#15111b', 800: '#1d1726', 700: '#2a2136' },
+            flamingo: { 300: '#ff85b3', 400: '#ff5294', 500: '#ff2e7e', 600: '#d91b65' },
+            champagne: { 300: '#fae0a8', 400: '#f5c26b' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian-900 text-gray-100 font-sans antialiased min-h-screen">
+
+  <!-- Staff Gate -->
+  <div id="admin-login-gate" class="fixed inset-0 z-50 bg-obsidian-950/95 backdrop-blur-2xl flex items-center justify-center p-4">
+    <form onsubmit="unlockAdminConsole(event)" class="max-w-md w-full bg-obsidian-850 border border-flamingo-500/45 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-champagne-400 font-semibold">Trust &amp; Safety Operations</span>
+        <h1 class="font-serif text-3xl font-bold text-white">Staff Moderation Console</h1>
+        <p class="text-xs text-gray-400">Authorized moderators only • thenaughtyflamingo.co</p>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Moderator Email</label>
+          <input id="admin-email" type="email" required value="moderation@thenaughtyflamingo.co" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-flamingo-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Staff Access Passkey</label>
+          <input id="admin-passcode" type="password" required value="FlamingoStaff2026" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-flamingo-500" />
+        </div>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-flamingo-500 to-flamingo-600 text-white font-bold text-xs shadow-lg cursor-pointer">
+        Authenticate &amp; Open Queues
+      </button>
+    </form>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-obsidian-950/90 backdrop-blur-xl border-b border-obsidian-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-flamingo-500/20 border border-flamingo-500/40 text-flamingo-300 text-xs font-bold">ADMIN</span>
+        <span class="font-serif text-xl sm:text-2xl font-bold text-white">The Naughty Flamingo — Moderation</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-xs text-emerald-400 font-semibold">● 24h SLA Active</span>
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-gray-200">← Live Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- KPI Summary -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-obsidian-850 border border-obsidian-700 rounded-3xl p-5">
+        <span class="text-xs text-gray-400">Pending Liveness Verifications</span>
+        <strong id="kpi-verify" class="font-serif text-3xl font-bold text-emerald-300 block mt-1">3</strong>
+      </div>
+      <div class="bg-obsidian-850 border border-obsidian-700 rounded-3xl p-5">
+        <span class="text-xs text-gray-400">Open Safety &amp; NCII Reports</span>
+        <strong id="kpi-reports" class="font-serif text-3xl font-bold text-rose-300 block mt-1">2</strong>
+      </div>
+      <div class="bg-obsidian-850 border border-obsidian-700 rounded-3xl p-5">
+        <span class="text-xs text-gray-400">Pending Club &amp; Event Listings</span>
+        <strong id="kpi-listings" class="font-serif text-3xl font-bold text-champagne-300 block mt-1">2</strong>
+      </div>
+    </div>
+
+    <!-- Queue 1: Liveness & 18+ Age Verification Queue -->
+    <section class="bg-obsidian-850 border border-obsidian-700 rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">18+ &amp; Anti-Catfish Assurance</span>
+          <h2 class="font-serif text-2xl font-bold text-white">Liveness Gesture Verification Queue</h2>
+        </div>
+      </div>
+      <div id="verify-queue-list" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Queue 2: Safety, Harassment & Anti-NCII Report Queue -->
+    <section class="bg-obsidian-850 border border-rose-500/35 rounded-3xl p-6 space-y-4">
+      <div>
+        <span class="text-[11px] uppercase tracking-wider text-rose-400 font-semibold">24-Hour Takedown SLA</span>
+        <h2 class="font-serif text-2xl font-bold text-white">Safety Reports &amp; Content Escalations</h2>
+      </div>
+      <div id="report-queue-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Queue 3: Club & Event Directory Approvals -->
+    <section class="bg-obsidian-850 border border-champagne-400/35 rounded-3xl p-6 space-y-4">
+      <div>
+        <span class="text-[11px] uppercase tracking-wider text-champagne-400 font-semibold">Venue &amp; Party Vetting</span>
+        <h2 class="font-serif text-2xl font-bold text-white">Club &amp; Event Submission Approvals</h2>
+      </div>
+      <div id="listing-queue-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const verifyQueue = [
+      { id: 'v1', member: 'Chloe & Liam', city: 'London, UK', gesture: 'Peace sign + handwritten username + date', ageCheck: 'Yoti 18+ Passed' },
+      { id: 'v2', member: 'Amara', city: 'Sandton, Gauteng', gesture: 'Three fingers up + profile code #4819', ageCheck: 'ID + Selfie Match' },
+      { id: 'v3', member: 'Lucas & Sofia', city: 'Miami, USA', gesture: 'Couple thumbs-up + date card', ageCheck: 'Veriff 18+ Passed' }
+    ];
+
+    const reportQueue = [
+      { id: 'r1', target: 'User @nightrider_99', reason: 'Unsolicited explicit DM without prior match/consent', reporter: 'Bianca & Troy', severity: 'Medium' },
+      { id: 'r2', target: 'Gallery Upload #8821', reason: 'Suspected third-party watermark / non-consensual upload', reporter: 'Nandi', severity: 'High (Immediate Purge)' }
+    ];
+
+    const listingQueue = [
+      { id: 'l1', kind: 'Club', name: 'Velvet Loft Manhattan', city: 'New York, USA', host: 'Hannah & Julian' },
+      { id: 'l2', kind: 'Event', name: 'Camps Bay New Year Masquerade', city: 'Cape Town', host: 'Sienna' }
+    ];
+
+    function unlockAdminConsole(e) {
+      e.preventDefault();
+      document.getElementById('admin-login-gate').classList.add('hidden');
+    }
+
+    function renderAllQueues() {
+      document.getElementById('kpi-verify').textContent = verifyQueue.length;
+      document.getElementById('kpi-reports').textContent = reportQueue.length;
+      document.getElementById('kpi-listings').textContent = listingQueue.length;
+
+      document.getElementById('verify-queue-list').innerHTML = verifyQueue.length ? verifyQueue.map((item, idx) => `
+        <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-4 space-y-2.5 text-xs">
+          <div class="flex justify-between items-center">
+            <strong class="text-white text-sm">${item.member}</strong>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px]">${item.ageCheck}</span>
+          </div>
+          <p class="text-gray-400">${item.city}</p>
+          <p class="text-gray-300 bg-obsidian-950 p-2.5 rounded-xl border border-obsidian-800">Clip: ${item.gesture}</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="actionQueue('verify', ${idx}, 'Approved & Verified Badge Awarded')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-obsidian-950 font-bold cursor-pointer">Approve</button>
+            <button onclick="actionQueue('verify', ${idx}, 'Rejected — Resubmission Requested')" class="flex-1 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 font-semibold cursor-pointer">Reject</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-gray-400">All liveness verifications cleared.</p>';
+
+      document.getElementById('report-queue-list').innerHTML = reportQueue.length ? reportQueue.map((item, idx) => `
+        <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <strong class="text-white text-sm">${item.target}</strong>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">${item.severity}</span>
+            </div>
+            <p class="text-gray-300">${item.reason}</p>
+            <span class="text-gray-500">Reported by: ${item.reporter}</span>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button onclick="actionQueue('report', ${idx}, 'Content Purged & Account Permanently Banned')" class="px-3.5 py-2 rounded-xl bg-rose-500 text-white font-bold cursor-pointer">Purge &amp; Ban</button>
+            <button onclick="actionQueue('report', ${idx}, 'Warning Issued')" class="px-3.5 py-2 rounded-xl bg-obsidian-800 text-amber-300 font-semibold cursor-pointer">Warn</button>
+            <button onclick="actionQueue('report', ${idx}, 'Dismissed')" class="px-3.5 py-2 rounded-xl bg-obsidian-800 text-gray-400 cursor-pointer">Dismiss</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-gray-400">No open safety reports.</p>';
+
+      document.getElementById('listing-queue-list').innerHTML = listingQueue.length ? listingQueue.map((item, idx) => `
+        <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-4 flex items-center justify-between gap-3 text-xs">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-champagne-400 font-bold">${item.kind}</span>
+            <strong class="text-white text-sm block">${item.name}</strong>
+            <span class="text-gray-400">${item.city} • Submitted by ${item.host}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="actionQueue('listing', ${idx}, 'Published to Live Directory')" class="px-3.5 py-2 rounded-xl bg-champagne-400 text-obsidian-950 font-bold cursor-pointer">Approve</button>
+            <button onclick="actionQueue('listing', ${idx}, 'Declined')" class="px-3 py-2 rounded-xl bg-obsidian-800 text-gray-300 cursor-pointer">Decline</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-gray-400">No pending club or event submissions.</p>';
+    }
+
+    function actionQueue(kind, idx) {
+      if (kind === 'verify') verifyQueue.splice(idx, 1);
+      if (kind === 'report') reportQueue.splice(idx, 1);
+      if (kind === 'listing') listingQueue.splice(idx, 1);
+      renderAllQueues();
+    }
+
+    renderAllQueues();
+  </script>
+</body>
+</html>

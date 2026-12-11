@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /consent-policy.html
+Disallow: /admin.html
+Disallow: /vault/
+
+Sitemap: https://thenaughtyflamingo.co/sitemap.xml
